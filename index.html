@@ -1,302 +1,181 @@
 <!DOCTYPE html>
-<html lang="en">
-	<head>
-		<title>stdin</title>
-		<meta charset="UTF-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<meta name="description" content="Digital solutions">
-		<meta name="author" content="stdin ltd">
-		<script src="https://kit.fontawesome.com/2fee50bb99.js" crossorigin="anonymous"></script>
-		<style>
-			@font-face {
-				font-family: 'Kefa';
-				src: url('FontsFree-Net-Kefa-Regular-3.ttf');
-			}
-
-			* {
-				margin: 0;
-				padding: 0;
-				box-sizing: border-box;
-			}
-
-			body {
-				display: flex;
-				flex-direction: column;
-				min-height: 100vh;
-				font-family: "Kefa", "Segoe UI", system-ui, sans-serif;
-				color: #e8e8e8;
-				background: #0a0a0f;
-				-webkit-font-smoothing: antialiased;
-				overflow-x: hidden;
-			}
-
-			body::before,
-			body::after {
-				content: '';
-				position: fixed;
-				border-radius: 50%;
-				filter: blur(120px);
-				opacity: 0.35;
-				pointer-events: none;
-				z-index: 0;
-			}
-
-			body::before {
-				width: 500px;
-				height: 500px;
-				background: #6366f1;
-				top: -10%;
-				left: -8%;
-				animation: drift1 18s ease-in-out infinite alternate;
-			}
-
-			body::after {
-				width: 400px;
-				height: 400px;
-				background: #ec4899;
-				bottom: -5%;
-				right: -5%;
-				animation: drift2 22s ease-in-out infinite alternate;
-			}
-
-			@keyframes drift1 {
-				to { transform: translate(60px, 80px) scale(1.1); }
-			}
-			@keyframes drift2 {
-				to { transform: translate(-50px, -70px) scale(1.15); }
-			}
-
-			.content {
-				flex: 1 0 auto;
-				padding: 2rem 2rem 4rem;
-				margin: 0 auto;
-				max-width: 880px;
-				width: 100%;
-				text-align: center;
-				position: relative;
-				z-index: 1;
-			}
-
-			.hero {
-				padding: 6rem 0 4rem;
-			}
-
-			.hero-icon {
-				font-size: 2.2rem;
-				color: rgba(255, 255, 255, 0.25);
-				margin-bottom: 1.4rem;
-			}
-
-			h1 {
-				font-size: 4rem;
-				font-weight: 700;
-				letter-spacing: -0.03em;
-				background: linear-gradient(135deg, #fff 0%, #a78bfa 50%, #ec4899 100%);
-				-webkit-background-clip: text;
-				-webkit-text-fill-color: transparent;
-				background-clip: text;
-			}
-
-			.tagline {
-				font-size: 0.95rem;
-				color: rgba(255, 255, 255, 0.4);
-				letter-spacing: 0.25em;
-				text-transform: uppercase;
-				font-weight: 400;
-				margin-top: 0.6rem;
-			}
-
-			.divider {
-				width: 50px;
-				height: 1px;
-				background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-				margin: 0 auto 4rem;
-				border: none;
-			}
-
-			h2 {
-				font-size: 1.3rem;
-				font-weight: 500;
-				margin-bottom: 1.4rem;
-				letter-spacing: 0.08em;
-				text-transform: uppercase;
-				color: rgba(255, 255, 255, 0.5);
-			}
-
-			section {
-				margin-bottom: 4rem;
-			}
-
-			#description p {
-				font-size: 1.15rem;
-				line-height: 1.8;
-				color: rgba(255, 255, 255, 0.65);
-				max-width: 580px;
-				margin: 0 auto;
-			}
-
-			.container {
-				display: grid;
-				grid-template-columns: 1fr 1fr 1fr;
-				gap: 1.2rem;
-			}
-
-			.quote {
-				background: rgba(255, 255, 255, 0.04);
-				border: 1px solid rgba(255, 255, 255, 0.08);
-				border-radius: 14px;
-				padding: 1.8rem 1.5rem;
-				text-align: left;
-				backdrop-filter: blur(12px);
-				-webkit-backdrop-filter: blur(12px);
-				transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
-			}
-
-			.quote:hover {
-				border-color: rgba(167, 139, 250, 0.3);
-				box-shadow: 0 8px 40px rgba(99, 102, 241, 0.1);
-				transform: translateY(-3px);
-			}
-
-			.quote-text {
-				font-size: 0.92rem;
-				line-height: 1.7;
-				color: rgba(255, 255, 255, 0.6);
-				margin-bottom: 1.4rem;
-			}
-
-			.quote-author {
-				font-size: 0.9rem;
-				font-weight: 600;
-				color: rgba(255, 255, 255, 0.85);
-			}
-
-			.quote-location {
-				font-size: 0.8rem;
-				color: rgba(255, 255, 255, 0.3);
-				margin-top: 0.15rem;
-			}
-
-			#contact p {
-				font-size: 1.1rem;
-				color: rgba(255, 255, 255, 0.6);
-			}
-
-			a {
-				color: #a78bfa;
-				text-decoration: none;
-				border-bottom: 1px solid rgba(167, 139, 250, 0.3);
-				transition: border-color 0.3s ease, color 0.3s ease;
-			}
-
-			a:hover {
-				color: #c4b5fd;
-				border-color: #c4b5fd;
-			}
-
-			p {
-				font-size: 1rem;
-			}
-
-			footer {
-				padding: 2.5rem 2rem;
-				color: rgba(255, 255, 255, 0.25);
-				background: rgba(0, 0, 0, 0.4);
-				border-top: 1px solid rgba(255, 255, 255, 0.05);
-				text-align: center;
-				font-size: 0.82rem;
-				line-height: 1.9;
-				position: relative;
-				z-index: 1;
-			}
-
-			@keyframes fadeUp {
-				from { opacity: 0; transform: translateY(20px); }
-				to { opacity: 1; transform: translateY(0); }
-			}
-
-			.hero {
-				animation: fadeUp 0.8s ease-out;
-			}
-
-			section {
-				animation: fadeUp 0.8s ease-out both;
-			}
-
-			#description { animation-delay: 0.15s; }
-			#reviews { animation-delay: 0.3s; }
-			#contact { animation-delay: 0.45s; }
-
-			@media screen and (max-width: 768px) {
-				.container {
-					grid-template-columns: 1fr;
-					gap: 1rem;
-				}
-
-				.hero {
-					padding: 4rem 0 3rem;
-				}
-
-				h1 {
-					font-size: 2.8rem;
-				}
-
-				body::before {
-					width: 300px;
-					height: 300px;
-				}
-
-				body::after {
-					width: 250px;
-					height: 250px;
-				}
-			}
-		</style>
-	</head>
-	<body>
-		<div class="content">
-			<div class="hero">
-				<div class="hero-icon"><i class="fa-regular fa-keyboard"></i></div>
-				<h1>stdin</h1>
-				<p class="tagline">Software Engineering</p>
-			</div>
-
-			<hr class="divider">
-
-			<section id="description">
-				<p>stdin <i>(/ˈstændəd ɪn/)</i> is a software company that specialises in delivering high quality digital solutions. I deliver functional, reliable, efficient and well-tested systems.</p>
-			</section>
-
-			<section id="reviews">
-				<h2>What clients say</h2>
-				<div class="container">
-					<div class="quote">
-						<p class="quote-text">Fergal helped me in a project with Golang. He is very professional, knowledgeable and responsible. I highly recommend him for programming and software development.</p>
-						<p class="quote-author">Ima M.</p>
-						<p class="quote-location">Santa Clara, CA</p>
-					</div>
-					<div class="quote">
-						<p class="quote-text">Fergal's a real expert at 3D web animation. Explained everything expertly yet in a way that's easy for the non-expert to understand. Accommodated all my requests patiently and iterated it a job really well-done. I know who to call next time!</p>
-						<p class="quote-author">Voi C.</p>
-						<p class="quote-location">Singapore</p>
-					</div>
-					<div class="quote">
-						<p class="quote-text">Fergal was very professional, thorough and a great communicator both in his code, his commit commentary and general comms.</p>
-						<p class="quote-author">Colin W.</p>
-						<p class="quote-location">Cheltenham, UK</p>
-					</div>
-				</div>
-			</section>
-
-			<section id="contact">
-				<h2>Get in touch</h2>
-				<p>Drop me a line at <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#102;&#101;&#114;&#103;&#97;&#108;&#64;&#115;&#116;&#100;&#105;&#110;&#46;&#108;&#116;&#100;">&#102;&#101;&#114;&#103;&#97;&#108;&#64;&#115;&#116;&#100;&#105;&#110;&#46;&#108;&#116;&#100;</a> and let's figure it out.</p>
-			</section>
+<html lang="en-GB">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Stdin Ltd: software company, Belfast</title>
+	<meta name="description" content="Stdin Ltd is a software company in Belfast, Northern Ireland. We make Obscura Studio, Votria and Secret Santa, and build and run websites and apps for clients.">
+	<meta name="author" content="Stdin Ltd">
+	<link rel="canonical" href="https://www.stdin.ltd/">
+	<link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+	<header class="site-header">
+		<div class="wrap header-row">
+			<a href="/" class="brand">Stdin Ltd</a>
+			<nav aria-label="Site">
+				<a href="#work">Work</a>
+				<a href="#services">Services</a>
+				<a href="#about">About</a>
+				<a href="#contact">Contact</a>
+			</nav>
 		</div>
-		<footer>
-			<p>STDIN LTD - registered in Northern Ireland</p>
-			<p>Company number NI687258</p>
-			<p>Unit 824, Moat House, 54 Bloomfield Avenue, Belfast, BT5 5AD</p>
-		</footer>
-	</body>
+	</header>
+
+	<main>
+		<section class="intro wrap">
+			<h1>Software products, built and run in Belfast</h1>
+			<p class="lead">Stdin Ltd is a small software company. We make and run our own apps, from a tool for painters to a platform for managing apartment buildings, and we build websites and apps for other businesses. Everything below is live, or nearly.</p>
+			<p class="intro-links"><a href="#work" class="button">See our work</a> <a href="#contact" class="button button-quiet">Get in touch</a></p>
+		</section>
+
+		<section id="work" class="wrap">
+			<h2>Our products</h2>
+
+			<article class="showcase">
+				<a href="https://obscurastudio.app/" class="showcase-shot"><img src="images/obscura-studio.jpg" alt="A sunlit painting studio with a canvas on the easel" width="799" height="1066" loading="lazy"></a>
+				<div class="showcase-text">
+					<h3>Obscura Studio</h3>
+					<p class="status">Our product. Live on the web; iPhone and Android apps on the way.</p>
+					<p>An app for painters who paint from a reference photo. You photograph the canvas on your easel, and Obscura straightens the photo and lays it over your reference, so you can see where the drawing has drifted and which areas are too light, too dark, too warm or too cool.</p>
+					<ul class="features">
+						<li>Comparison reports on values, colour and edges, patch by patch</li>
+						<li>Colour mixing worked out from the paints you own</li>
+						<li>Painters' filters: squint, simplify, black and white, posterize</li>
+						<li>A record of every session, and a public page with a 3D view for the finished painting</li>
+						<li>No AI: plain colour and geometry maths</li>
+					</ul>
+					<p class="built">Built with Go and Postgres, image processing on our own servers, an installable web app, and native iOS and Android apps from the same code.</p>
+					<p><a href="https://obscurastudio.app/" class="button">Visit obscurastudio.app</a></p>
+				</div>
+			</article>
+
+			<article class="showcase flip">
+				<a href="https://votria.co.uk/" class="showcase-shot"><img src="images/votria.jpg" alt="Votria's home page" width="960" height="600" loading="lazy"></a>
+				<div class="showcase-text">
+					<h3>Votria</h3>
+					<p class="status">Our product. Live, and free to start.</p>
+					<p>Property management for apartment buildings. A managing agent adds their developments, invites each building's directors, and the shareholders and residents join. Every building gets one place for its news, its paperwork and its decisions.</p>
+					<ul class="features">
+						<li>Announcements, a residents' community board and a resource hub</li>
+						<li>Maintenance requests with photos, tracked to the fix</li>
+						<li>AGMs and meetings, with agendas, documents and proxy voting</li>
+						<li>Health and safety compliance, insurance renewals and Section 20 consultations</li>
+						<li>Case management with an audit trail, and clear service charge spending</li>
+					</ul>
+					<p class="built">Built with a Go API, a separately hosted web front end, and a scheduled worker for reminders.</p>
+					<p><a href="https://votria.co.uk/" class="button">Visit votria.co.uk</a></p>
+				</div>
+			</article>
+
+			<article class="showcase">
+				<a href="https://secretsanta-bjuy.onrender.com/" class="showcase-shot"><img src="images/secretsanta.jpg" alt="Secret Santa's home page" width="960" height="600" loading="lazy"></a>
+				<div class="showcase-text">
+					<h3>Secret Santa</h3>
+					<p class="status">Our product. Live, with the first Secret Santa free.</p>
+					<p>Gift swaps for families, friends and teams that run themselves. The organiser adds everyone, people fill in their wish lists from a personal link, and names are drawn automatically once the lists are in.</p>
+					<ul class="features">
+						<li>Households kept apart, so nobody draws their partner, plus any other "not them" rules</li>
+						<li>Wish lists built in, with no accounts or passwords for anyone but the organiser</li>
+						<li>Reminder emails before the deadline, and links sent by email or WhatsApp</li>
+						<li>Everyone smashes a bauble to find out who they're buying for</li>
+					</ul>
+					<p class="built">Built with Go, with email reminders and a scheduled draw.</p>
+					<p><a href="https://secretsanta-bjuy.onrender.com/" class="button">Start a Secret Santa</a></p>
+				</div>
+			</article>
+
+			<article class="showcase showcase-soon">
+				<div class="showcase-text">
+					<h3>Hexbound</h3>
+					<p class="status">Our product. Coming soon.</p>
+					<p>A multiplayer tactical card game played on a hex-grid battlefield. You build a deck of creatures, terrain and spells, claim ground tile by tile, and outplay real opponents. The board is a candlelit tavern table that the camera dives into when battle starts.</p>
+					<ul class="features">
+						<li>Eight elements, with counters, combos and status effects</li>
+						<li>Six game modes, from elimination to capture the flag</li>
+						<li>Cards earned by playing, and levelled up through matches</li>
+					</ul>
+					<p class="built">Built on our own 3D engine, written in Go, running in the browser through WebAssembly and WebGL, with a Go game server.</p>
+				</div>
+			</article>
+
+			<h2 class="subsection">Client work</h2>
+
+			<article class="showcase flip">
+				<a href="https://www.healandthrive.co.uk/" class="showcase-shot"><img src="images/healandthrive.jpg" alt="Heal &amp; Thrive's home page" width="960" height="600" loading="lazy"></a>
+				<div class="showcase-text">
+					<h3>Heal &amp; Thrive</h3>
+					<p class="status">Client project. Website design, build and hosting.</p>
+					<p>Heal &amp; Thrive is a community-led wellness hub in Belfast, offering reflexology, acupuncture and Swedish massage. We designed and built their website, with their services, an about page and a way to book, and we host and look after it.</p>
+					<p><a href="https://www.healandthrive.co.uk/" class="button">Visit healandthrive.co.uk</a></p>
+				</div>
+			</article>
+		</section>
+
+		<section id="services" class="wrap">
+			<h2>Services</h2>
+			<p>We take on projects for businesses, from a website to a full product:</p>
+			<div class="services">
+				<div>
+					<h3>Websites</h3>
+					<p>Designed, built and hosted for you, and kept up to date.</p>
+				</div>
+				<div>
+					<h3>Web and mobile apps</h3>
+					<p>Apps that work offline and install from the browser, and the same code shipped to the App Store and Google Play.</p>
+				</div>
+				<div>
+					<h3>Back ends and APIs</h3>
+					<p>Servers in Go with Postgres, sign-in, payments and subscriptions, and the hosting to run them.</p>
+				</div>
+				<div>
+					<h3>3D and graphics</h3>
+					<p>3D on the web, rendering and image processing, from product viewers to game engines.</p>
+				</div>
+			</div>
+		</section>
+
+		<section id="about" class="wrap">
+			<h2>About</h2>
+			<p>Stdin Ltd is run by Fergal, a software engineer, from Belfast. The name comes from "standard input", the stream a program reads from: we like software that does one job well and is easy to rely on. We build things to last, test them properly, and stay around to look after them.</p>
+		</section>
+
+		<section id="testimonials" class="wrap">
+			<h2>What clients say</h2>
+			<div class="quotes">
+				<blockquote>
+					<p>Fergal helped me in a project with Golang. He is very professional, knowledgeable and responsible. I highly recommend him for programming and software development.</p>
+					<footer>Ima M., Santa Clara, CA</footer>
+				</blockquote>
+				<blockquote>
+					<p>Fergal's a real expert at 3D web animation. Explained everything expertly yet in a way that's easy for the non-expert to understand. Accommodated all my requests patiently and iterated it a job really well-done. I know who to call next time!</p>
+					<footer>Voi C., Singapore</footer>
+				</blockquote>
+				<blockquote>
+					<p>Fergal was very professional, thorough and a great communicator both in his code, his commit commentary and general comms.</p>
+					<footer>Colin W., Cheltenham, UK</footer>
+				</blockquote>
+			</div>
+		</section>
+
+		<section id="contact" class="wrap">
+			<h2>Contact</h2>
+			<p>Email <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#102;&#101;&#114;&#103;&#97;&#108;&#64;&#115;&#116;&#100;&#105;&#110;&#46;&#108;&#116;&#100;">&#102;&#101;&#114;&#103;&#97;&#108;&#64;&#115;&#116;&#100;&#105;&#110;&#46;&#108;&#116;&#100;</a> about a project, or about any of our apps.</p>
+			<address>
+				Stdin Ltd<br>
+				Unit 824, Moat House<br>
+				54 Bloomfield Avenue<br>
+				Belfast, BT5 5AD<br>
+				Northern Ireland
+			</address>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="wrap">
+			<p>Stdin Ltd, a company registered in Northern Ireland, number NI687258. Registered office: Unit 824, Moat House, 54 Bloomfield Avenue, Belfast, BT5 5AD.</p>
+			<p><a href="privacy.html">Privacy</a></p>
+		</div>
+	</footer>
+</body>
 </html>
