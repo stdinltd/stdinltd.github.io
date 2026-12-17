@@ -64,7 +64,7 @@ h2 {
 	align-items: center;
 	min-height: 48px;
 	padding: 0 24px;
-	border-radius: 999px;
+	border-radius: 8px;
 	font-weight: 600;
 	font-size: 15px;
 	text-decoration: none;
@@ -129,16 +129,12 @@ h2 {
 }
 
 /* The logo: the keyboard in a circle (Font Awesome's fa-keyboard, from the kit in the page's head) */
+/* The keyboard in a circle (icons/logo.png, the logo as it's drawn) */
 .logo {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
+	display: block;
+	flex: none;
 	width: 36px;
 	height: 36px;
-	border-radius: 50%;
-	border: 1.5px solid rgba(255, 255, 255, 0.55);
-	font-size: 16px;
-	letter-spacing: 0;
 }
 
 .site-header nav {
@@ -159,7 +155,7 @@ h2 {
 
 .site-header nav .nav-cta {
 	padding: 8px 16px;
-	border-radius: 999px;
+	border-radius: 8px;
 	background: #fff;
 	color: var(--ink);
 	font-weight: 600;
@@ -298,19 +294,10 @@ h2 {
 	line-height: 1.35;
 }
 
-.panel-text > p:not(.pill):not(.panel-lead):not(.stack-line),
-.panel-solo > p:not(.pill):not(.panel-lead):not(.stack-line) {
+.panel-text > p:not(.panel-lead):not(.stack-line),
+.panel-solo > p:not(.panel-lead):not(.stack-line) {
 	margin-top: 16px;
 	opacity: 0.85;
-}
-
-.pill {
-	display: inline-block;
-	padding: 5px 12px;
-	border-radius: 999px;
-	background: rgba(255, 255, 255, 0.16);
-	font-size: 13px;
-	font-weight: 600;
 }
 
 .ticks {
@@ -431,34 +418,23 @@ h2 {
 .services {
 	list-style: none;
 	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: 20px;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 48px;
 }
 
 .services li {
-	padding: 28px 24px;
-	background: #fff;
-	border-radius: 16px;
-	border: 1px solid var(--line);
-}
-
-.num {
-	display: block;
-	font-size: 15px;
-	font-weight: 700;
-	color: var(--accent);
-	margin-bottom: 18px;
-}
-
-.services h3 {
-	font-size: 21px;
-	font-weight: 700;
-	margin-bottom: 10px;
+	padding: 22px 0;
+	border-top: 1px solid var(--line);
 }
 
 .services p {
-	font-size: 15px;
+	font-size: 17px;
+	line-height: 1.55;
 	color: var(--ink-soft);
+}
+
+.services strong {
+	color: var(--ink);
 }
 
 /* -- testimonials -- */
@@ -638,10 +614,6 @@ h2 {
 
 /* -- tablets -- */
 @media (max-width: 1000px) {
-	.services {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-
 	.footer-grid {
 		grid-template-columns: 1fr 1fr;
 	}

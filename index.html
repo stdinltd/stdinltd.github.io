@@ -10,13 +10,28 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-	<link rel="stylesheet" href="style.css?v=14">
-	<script src="https://kit.fontawesome.com/2fee50bb99.js" crossorigin="anonymous"></script>
+	<link rel="stylesheet" href="style.css?v=15">
+	<link rel="icon" href="/icons/favicon.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+	<link rel="icon" type="image/png" sizes="192x192" href="/icons/favicon-192.png">
+	<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "Organization",
+		"name": "Stdin Ltd",
+		"url": "https://www.stdin.ltd/",
+		"logo": "https://www.stdin.ltd/icons/favicon-192.png",
+		"email": "fergal@stdin.ltd",
+		"description": "A software company in Belfast: Obscura Studio, Votria and Bauble Smash, and websites and apps for clients.",
+		"address": { "@type": "PostalAddress", "addressLocality": "Belfast", "addressRegion": "Northern Ireland", "addressCountry": "GB" }
+	}
+	</script>
 </head>
 <body>
 	<header class="site-header">
 		<div class="wrap header-row">
-			<a href="/" class="brand"><span class="logo" aria-hidden="true"><i class="fa-regular fa-keyboard"></i></span><span class="wordmark">stdin<span class="tld">.ltd</span></span></a>
+			<a href="/" class="brand"><img class="logo" src="/icons/logo.png" width="36" height="36" alt=""><span class="wordmark">stdin<span class="tld">.ltd</span></span></a>
 			<nav aria-label="Site">
 				<a href="#work">Work</a>
 				<a href="#services">Services</a>
@@ -58,7 +73,6 @@
 			<article class="panel panel-obscura">
 				<div class="wrap panel-grid">
 					<div class="panel-text">
-						<p class="pill">Our product &middot; Live</p>
 						<h3>Obscura Studio</h3>
 						<p class="panel-lead">The app that helps painters improve their paintings.</p>
 						<p>Photograph the canvas on your easel. Obscura straightens the photo and lays it over your reference, showing where the drawing has drifted and which areas are too light, too dark, too warm or too cool.</p>
@@ -81,7 +95,6 @@
 			<article class="panel panel-votria">
 				<div class="wrap panel-grid flip">
 					<div class="panel-text">
-						<p class="pill">Our product &middot; Live</p>
 						<h3>Votria</h3>
 						<p class="panel-lead">Property management for apartment buildings.</p>
 						<p>Managing agents add their developments and invite each building's directors; shareholders and residents join. Every building gets one central place for its news, paperwork and decisions.</p>
@@ -104,7 +117,6 @@
 			<article class="panel panel-santa">
 				<div class="wrap panel-grid">
 					<div class="panel-text">
-						<p class="pill">Our product &middot; Live</p>
 						<h3>Bauble Smash</h3>
 						<p class="panel-lead">Secret Santa for families, friends and teams, that runs itself.</p>
 						<p>The organiser adds everyone, each person fills in their wish list from a personal link, and names draw themselves once the lists are in. Then everyone smashes a virtual bauble to see who they're buying for.</p>
@@ -132,7 +144,6 @@
 			<article class="panel panel-heal">
 				<div class="wrap panel-grid flip">
 					<div class="panel-text">
-						<p class="pill">Client project &middot; Website and hosting</p>
 						<h3>Heal &amp; Thrive</h3>
 						<p class="panel-lead">A community-led wellness hub in Belfast.</p>
 						<p>Heal &amp; Thrive offers reflexology, acupuncture and Swedish massage. We designed and built their website, with their services, story and online booking, and we look after its hosting and upkeep.</p>
@@ -153,26 +164,10 @@
 					<p>Websites, apps and the systems behind them. Built to last, and looked after once they're live.</p>
 				</div>
 				<ol class="services">
-					<li>
-						<span class="num">01</span>
-						<h3>Websites</h3>
-						<p>Fast, polished sites for your business, hosted and maintained so you never have to think about them.</p>
-					</li>
-					<li>
-						<span class="num">02</span>
-						<h3>Web and mobile apps</h3>
-						<p>One app across the web, iPhone and Android, with sign-in, offline support and in-app purchases.</p>
-					</li>
-					<li>
-						<span class="num">03</span>
-						<h3>Back ends and APIs</h3>
-						<p>Dependable servers in Go and Postgres for accounts, payments, subscriptions, email and integrations.</p>
-					</li>
-					<li>
-						<span class="num">04</span>
-						<h3>3D and graphics</h3>
-						<p>Interactive 3D, real-time rendering and image processing, right in the browser.</p>
-					</li>
+					<li><p><strong>Websites.</strong> Fast, polished sites for your business, hosted and maintained so you never have to think about them.</p></li>
+					<li><p><strong>Web and mobile apps.</strong> One app across the web, iPhone and Android, with sign-in, offline support and in-app purchases.</p></li>
+					<li><p><strong>Back ends and APIs.</strong> Dependable servers in Go and Postgres for accounts, payments, subscriptions, email and integrations.</p></li>
+					<li><p><strong>3D and graphics.</strong> Interactive 3D, real-time rendering and image processing, right in the browser.</p></li>
 				</ol>
 			</div>
 		</section>
@@ -214,7 +209,7 @@
 	<footer class="site-footer">
 		<div class="wrap footer-grid">
 			<div>
-				<p class="brand"><span class="logo" aria-hidden="true"><i class="fa-regular fa-keyboard"></i></span><span class="wordmark">stdin<span class="tld">.ltd</span></span></p>
+				<p class="brand"><img class="logo" src="/icons/logo.png" width="36" height="36" alt=""><span class="wordmark">stdin<span class="tld">.ltd</span></span></p>
 				<p>Software products and development, Belfast.</p>
 			</div>
 			<div>
